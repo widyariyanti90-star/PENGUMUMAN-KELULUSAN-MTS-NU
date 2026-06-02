@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan MTs. NABA'UL ULUM 2025/2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #10b981 0%, #f97316 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans p-4">
+
+    <div class="max-w-md mx-auto bg-white/95 p-8 rounded-2xl shadow-2xl mt-10">
+        <div class="text-center mb-6">
+            <!-- Logo diperbarui dengan tautan direct link -->
+            <img src="https://i.ibb.co/hxtLd54D/Logo.png" alt="Logo MTs. NABA'UL ULUM" class="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-white" onerror="this.src='https://via.placeholder.com/150?text=Logo'">
+            <h1 class="text-2xl font-bold text-green-800">Pengumuman Kelulusan</h1>
+            <p class="text-orange-600 font-semibold">Tahun Ajaran 2025/2026</p>
+            <h2 class="text-lg font-bold text-gray-700 mt-2">MTs. NABA'UL ULUM</h2>
+        </div>
+
+        <div id="check-area" class="space-y-4">
+            <input type="text" id="nisn-input" placeholder="Masukkan NISN Anda..." class="w-full p-3 border-2 border-green-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
+            <button onclick="cekKelulusan()" class="w-full bg-green-600 text-white p-3 rounded-lg font-bold hover:bg-orange-600 transition duration-300 flex items-center justify-center gap-2">
+                ✈️ Kirim
+            </button>
+        </div>
+
+        <div id="result-area" class="mt-6 hidden p-4 rounded-lg border-2">
+            <!-- Hasil akan muncul di sini -->
+        </div>
+
+        <footer class="mt-10 text-center text-sm text-gray-500 border-t pt-4">
+            &copy; 2026 MTs. NABA'UL ULUM - Sistem Informasi Kelulusan
+        </footer>
+    </div>
+
+    <script>
+        const dataSiswa = [
+            {nisn: "0103491896", nama: "AHMAD MAULANA", status: "LULUS"},
+            {nisn: "0107707647", nama: "APRILIA GLADIS ZELFANI", status: "LULUS"},
+            {nisn: "0119996386", nama: "DESTA RIKY ANANDA", status: "LULUS"},
+            {nisn: "0117408218", nama: "DISTA IKA NUR ANGGRAENY", status: "LULUS"},
+            {nisn: "0115453748", nama: "FINA IZZATUN NAFISA", status: "LULUS"},
+            {nisn: "3112281397", nama: "KEYLA TUHFATULLAILI", status: "LULUS"},
+            {nisn: "0109176935", nama: "LINTANG NUGRAHA", status: "LULUS"},
+            {nisn: "0118697191", nama: "MIRZA ABRISAM SHABIH", status: "LULUS"},
+            {nisn: "3105923907", nama: "MUHAMMAD AFFAN ADHIKRIYAL SYAH", status: "LULUS"},
+            {nisn: "3109035359", nama: "MUHAMMAD SHO'IM NUR ROYYAN", status: "LULUS"},
+            {nisn: "0118225228", nama: "NADYA MELODY DEALOVA", status: "LULUS"},
+            {nisn: "0113368499", nama: "PRADANA RIFQI AHMAD RAFIF ALRIANTO", status: "LULUS"},
+            {nisn: "0116789094", nama: "SITI NUR ROUF", status: "LULUS"},
+            {nisn: "0115522654", nama: "TITANIA PUTRI KIRANA", status: "LULUS"}
+        ];
+
+        function cekKelulusan() {
+            const input = document.getElementById('nisn-input').value.trim();
+            const resultArea = document.getElementById('result-area');
+            
+            if (!input) {
+                alert("Mohon masukkan NISN terlebih dahulu!");
+                return;
+            }
+
+            const siswa = dataSiswa.find(s => s.nisn === input);
+            resultArea.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'border-green-500', 'border-red-500');
+            
+            if (siswa) {
+                resultArea.classList.add('bg-green-100', 'border-green-500');
+                resultArea.innerHTML = `
+                    <div class="text-green-800 space-y-2">
+                        <p class="font-bold text-lg text-center">🎉 SELAMAT! Anda dinyatakan LULUS.</p>
+                        <p><strong>Nama:</strong> ${siswa.nama}</p>
+                        <p><strong>NISN:</strong> ${siswa.nisn}</p>
+                        <p><strong>Status:</strong> ${siswa.status}</p>
+                    </div>
+                `;
+            } else {
+                resultArea.classList.add('bg-red-100', 'border-red-500');
+                resultArea.innerHTML = `
+                    <div class="text-red-800 text-center">
+                        <p class="font-bold">🚫 NISN tidak ditemukan.</p>
+                        <p>Silakan periksa kembali nomor Anda.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
